@@ -1,0 +1,109 @@
+{
+  "dataset": "SciFact dev claims",
+  "queries": 300,
+  "documents": 5183,
+  "methods": {
+    "bm25": {
+      "recall@5": 0.7493,
+      "recall@10": 0.8177,
+      "precision@5": 0.162,
+      "mrr@10": 0.6479,
+      "ndcg@10": 0.6842
+    },
+    "dense": {
+      "recall@5": 0.764,
+      "recall@10": 0.8296,
+      "precision@5": 0.1693,
+      "mrr@10": 0.6725,
+      "ndcg@10": 0.7057
+    },
+    "hybrid": {
+      "recall@5": 0.7889,
+      "recall@10": 0.8546,
+      "precision@5": 0.1733,
+      "mrr@10": 0.6962,
+      "ndcg@10": 0.7285
+    },
+    "rerank": {
+      "recall@5": 0.7481,
+      "recall@10": 0.8428,
+      "precision@5": 0.1647,
+      "mrr@10": 0.6632,
+      "ndcg@10": 0.7
+    }
+  },
+  "paired_bootstrap_95ci": {
+    "hybrid - bm25 (ndcg@10)": [
+      0.0443,
+      0.0239,
+      0.0644
+    ],
+    "hybrid - bm25 (recall@10)": [
+      0.0369,
+      0.0125,
+      0.0629
+    ],
+    "hybrid - bm25 (precision@5)": [
+      0.0113,
+      0.004,
+      0.0193
+    ],
+    "hybrid - dense (ndcg@10)": [
+      0.0228,
+      -0.0003,
+      0.0459
+    ],
+    "hybrid - dense (recall@10)": [
+      0.025,
+      -0.0092,
+      0.0583
+    ],
+    "hybrid - dense (precision@5)": [
+      0.004,
+      -0.0047,
+      0.0127
+    ],
+    "rerank - hybrid (ndcg@10)": [
+      -0.0285,
+      -0.0545,
+      -0.0032
+    ],
+    "rerank - hybrid (recall@10)": [
+      -0.0118,
+      -0.0406,
+      0.0162
+    ],
+    "rerank - hybrid (precision@5)": [
+      -0.0087,
+      -0.0173,
+      -0.0
+    ],
+    "rerank - bm25 (ndcg@10)": [
+      0.0159,
+      -0.0115,
+      0.0426
+    ],
+    "rerank - bm25 (recall@10)": [
+      0.0251,
+      -0.0067,
+      0.0569
+    ],
+    "rerank - bm25 (precision@5)": [
+      0.0027,
+      -0.006,
+      0.0113
+    ]
+  },
+  "reranker_full_precision_check": {
+    "model": "same cross-encoder, fp32 weights",
+    "ndcg@10": 0.6988,
+    "recall@10": 0.8378,
+    "precision@5": 0.1667
+  },
+  "settings": {
+    "rrf_k": 60,
+    "candidate_depth": 100,
+    "rerank_depth": 20,
+    "reranker_weights": "int8"
+  }
+}

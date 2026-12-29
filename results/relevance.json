@@ -1,0 +1,8 @@
+{
+  "dataset": "PubMedQA, first 500 by id",
+  "questions": 500,
+  "auroc_matched_vs_nearest_question_answer": 0.952,
+  "paired_accuracy": 0.958,
+  "median_score_matched": 0.988,
+  "median_score_mismatched": 0.0
+}
