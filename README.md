@@ -1,5 +1,7 @@
 # ragproof-health
 
+[![tests](https://github.com/saikiranakuthota/ragproof-health/actions/workflows/tests.yml/badge.svg)](https://github.com/saikiranakuthota/ragproof-health/actions/workflows/tests.yml)
+
 **Healthcare AI that proves its answers.** A small toolkit that measures two things a biomedical RAG system has to get right: did it retrieve the right evidence, and is every sentence of the answer backed by that evidence?
 
 - Retrieval: BM25, dense (bge-small), hybrid (reciprocal rank fusion) and cross-encoder reranking
