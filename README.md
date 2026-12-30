@@ -15,6 +15,8 @@ This is a research and learning project on public data. It is not a medical devi
 
 Raw numbers are in [`results/`](results/).
 
+![Left: retrieval nDCG@10 by method, hybrid is best and reranking lowers it. Right: share of unsupported claims each checker accepts, NLI accepts fewer than cosine similarity.](results/summary.png)
+
 ### Retrieval
 
 SciFact dev claims: 300 queries over 5,183 abstracts (the same queries and relevance labels as the BEIR SciFact test split).
@@ -86,6 +88,7 @@ The request format is tested against a local stub server. No LLM results are rep
 
 ```bash
 python -m ragproof bench all   # writes results/*.json; expect well over 30 minutes on 2 CPU cores
+pip install matplotlib && python results/plot.py   # redraws the chart from those files
 pip install -r requirements-dev.txt && python -m pytest -q
 ```
 
